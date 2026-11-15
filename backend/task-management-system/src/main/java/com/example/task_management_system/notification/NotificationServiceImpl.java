@@ -33,8 +33,7 @@ public class NotificationServiceImpl implements NotificationService {
                 performedBy.getFirstName() + " " + performedBy.getLastName()
                 + " assigned you to task \"" + task.getTitle() + "\""
         );
-        notification.setTaskId(task.getId());
-        notification.setProjectId(task.getProject().getId());
+        notification.setTask(task);
 
         notificationRepository.save(notification);
     }
@@ -78,8 +77,8 @@ public class NotificationServiceImpl implements NotificationService {
                 notification.getId(),
                 notification.getType(),
                 notification.getMessage(),
-                notification.getTaskId(),
-                notification.getProjectId(),
+                notification.getTask().getId(),
+                notification.getTask().getProject().getId(),
                 notification.isRead(),
                 notification.getCreatedAt()
         );

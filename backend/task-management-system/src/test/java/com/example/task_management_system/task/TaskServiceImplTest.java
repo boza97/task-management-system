@@ -84,6 +84,7 @@ class TaskServiceImplTest {
 
         when(currentUserProvider.getCurrentUser()).thenReturn(creator);
         when(projectRepository.findById(projectId)).thenReturn(Optional.of(project));
+        when(membershipRepository.existsByProjectIdAndUserId(any(), any())).thenReturn(true);
         when(taskStatusRepository.findByCode("TODO")).thenReturn(Optional.of(defaultStatus));
         when(taskRepository.save(any(Task.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
@@ -119,6 +120,7 @@ class TaskServiceImplTest {
 
         when(currentUserProvider.getCurrentUser()).thenReturn(creator);
         when(projectRepository.findById(projectId)).thenReturn(Optional.of(project));
+        when(membershipRepository.existsByProjectIdAndUserId(any(), any())).thenReturn(true);
         when(taskStatusRepository.findByCode("TODO")).thenReturn(Optional.of(defaultStatus));
         when(userRepository.findById(assignee.getId())).thenReturn(Optional.of(assignee));
         when(taskRepository.save(any(Task.class))).thenAnswer(invocation -> invocation.getArgument(0));
@@ -164,6 +166,7 @@ class TaskServiceImplTest {
 
         when(currentUserProvider.getCurrentUser()).thenReturn(createUser("Test", "Creator"));
         when(projectRepository.findById(projectId)).thenReturn(Optional.of(createProject(projectId)));
+        when(membershipRepository.existsByProjectIdAndUserId(any(), any())).thenReturn(true);
         when(taskStatusRepository.findByCode("TODO")).thenReturn(Optional.of(createStatus("TODO", "To do")));
         when(userRepository.findById(assigneeId)).thenReturn(Optional.empty());
 
@@ -185,6 +188,7 @@ class TaskServiceImplTest {
 
         when(currentUserProvider.getCurrentUser()).thenReturn(createUser("Test", "Creator"));
         when(projectRepository.findById(projectId)).thenReturn(Optional.of(createProject(projectId)));
+        when(membershipRepository.existsByProjectIdAndUserId(any(), any())).thenReturn(true);
         when(taskStatusRepository.findByCode("TODO")).thenReturn(Optional.empty());
 
         IllegalStateException exception = assertThrows(
@@ -354,6 +358,7 @@ class TaskServiceImplTest {
         when(taskRepository.findById(task.getId())).thenReturn(Optional.of(task));
         when(currentUserProvider.getCurrentUser()).thenReturn(createUser("Current", "User"));
         when(userRepository.findById(assignee.getId())).thenReturn(Optional.of(assignee));
+        when(membershipRepository.existsByProjectIdAndUserId(any(), any())).thenReturn(true);
 
         var response = taskService.changeAssignee(
                 task.getId(),
@@ -393,6 +398,7 @@ class TaskServiceImplTest {
         when(taskRepository.findById(task.getId())).thenReturn(Optional.of(task));
         when(currentUserProvider.getCurrentUser()).thenReturn(createUser("Current", "User"));
         when(userRepository.findById(assignee.getId())).thenReturn(Optional.of(assignee));
+        when(membershipRepository.existsByProjectIdAndUserId(any(), any())).thenReturn(true);
 
         taskService.changeAssignee(task.getId(), new ChangeAssigneeRequest(assignee.getId()));
 
@@ -502,6 +508,7 @@ class TaskServiceImplTest {
     private Project createProject(UUID projectId) {
         Project project = new Project();
         project.setId(projectId);
+        project.setOwner(createUser("Project", "Owner"));
         return project;
     }
 

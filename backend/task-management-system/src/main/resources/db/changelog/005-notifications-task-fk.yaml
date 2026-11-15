@@ -1,0 +1,28 @@
+databaseChangeLog:
+
+  - changeSet:
+      id: 015-notifications-task-fk
+      author: bozidar
+      changes:
+        - sql:
+            sql: >
+              DELETE FROM notifications n
+              WHERE n.task_id IS NULL
+                 OR NOT EXISTS (SELECT 1 FROM tasks t WHERE t.id = n.task_id)
+
+        - addNotNullConstraint:
+            tableName: notifications
+            columnName: task_id
+            columnDataType: uuid
+
+        - addForeignKeyConstraint:
+            baseTableName: notifications
+            baseColumnNames: task_id
+            referencedTableName: tasks
+            referencedColumnNames: id
+            constraintName: fk_notifications_task
+            onDelete: CASCADE
+
+        - dropColumn:
+            tableName: notifications
+            columnName: project_id

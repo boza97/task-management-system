@@ -1,5 +1,6 @@
 package com.example.task_management_system.task;
 
+import com.example.task_management_system.notification.Notification;
 import com.example.task_management_system.project.Project;
 import com.example.task_management_system.task.audit.AuditLog;
 import com.example.task_management_system.task.comment.Comment;
@@ -83,6 +84,9 @@ public class Task {
 
     @OneToMany(mappedBy = "task", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<AuditLog> auditLogs = new ArrayList<>();
+
+    @OneToMany(mappedBy = "task", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Notification> notifications = new ArrayList<>();
 
     @PrePersist
     protected void onCreate() {

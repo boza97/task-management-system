@@ -1,5 +1,6 @@
 package com.example.task_management_system.notification;
 
+import com.example.task_management_system.task.Task;
 import com.example.task_management_system.user.User;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -42,11 +43,9 @@ public class Notification {
     @Column(nullable = false, columnDefinition = "TEXT")
     private String message;
 
-    @Column(name = "task_id")
-    private UUID taskId;
-
-    @Column(name = "project_id")
-    private UUID projectId;
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JoinColumn(name = "task_id", nullable = false)
+    private Task task;
 
     @Column(name = "is_read", nullable = false)
     private boolean read;
