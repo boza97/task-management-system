@@ -1,93 +1,62 @@
 # Task Management System
 
+Web application for tracking tasks in a software development team: projects, project members and roles, tasks with statuses and priorities, comments, change history and notifications.
 
-
-Task Management System is a web application designed to support task tracking and workflow management within a software development team.  
-
-This project is developed as part of the *Advanced Software Technologies* course and is designed to be extensible for further academic work.
-
-
----
-
-## Class Diagram
-
-Domain Model Overview (Task Management System)
-
-This domain model represents a simple Task Management System (JIRA-like). The main entities are:
-
-Project – represents a project that contains tasks
-
-User – system users (can be a project owner, task creator, assignee, etc.)
-
-Task – a work item that belongs to a project
-
-Comment – discussion/comments related to a task
-
-AuditLog – history of changes for activity tracking
-
-Role – system-wide roles (e.g., ADMIN, USER)
-
-ProjectMembership – association between User and Project, including a project-specific role
-
-TaskStatus – task statuses (e.g., TODO, IN_PROGRESS, DONE)
+Developed for the *Advanced Software Technologies* course and later used as the monolithic baseline in the master's thesis *Analysis of the Impact of Dapr Technology on the Quality Attributes of Microservice Architecture in a Kubernetes Environment* (FON, University of Belgrade). The microservice variants are in [task-management-system-microservices](https://github.com/boza97/task-management-system-microservices).
 
 ![Class Diagram](doc/images/task-managment-uml-class.drawio.png)
 
-## Database (Docker)
-
-This project uses **PostgreSQL**. To start the database locally using Docker Compose:
-
-```bash
-docker compose up -d
-```
-
-To stop and remove containers:
-```bash
-docker compose down
-```
-
----
-
 ## Technologies
 
-### Backend
+- **Backend:** Java 21, Spring Boot 4, Spring Data JPA, Spring Security with JWT, PostgreSQL 16, Liquibase, OpenAPI
+- **Frontend:** Angular 21, NgRx, Bootstrap 5, RxJS
+- **Testing:** JUnit 5, Mockito, Testcontainers, Vitest
 
-- Java 21
+## Running locally
 
-- Spring Boot 4
+Requirements: JDK 21, Node.js, Docker.
 
-- Spring Data JPA
+```bash
+# database
+docker compose up -d
 
-- PostgreSQL
+# backend (http://localhost:8080, Swagger UI at /swagger-ui/index.html)
+cd backend/task-management-system
+./mvnw spring-boot:run -Dspring-boot.run.profiles=local
 
-- Spring Security (JWT Authentication)
+# frontend (http://localhost:4200)
+cd frontend/task-managment-system
+npm ci
+npm start
+```
 
-- OpenApi 3
+Liquibase creates the schema and the initial data (roles, task statuses) when the backend starts.
 
+## Tests
 
-### Frontend
+```bash
+cd backend/task-management-system && ./mvnw verify    # requires Docker for Testcontainers
+cd frontend/task-managment-system && npm test
+```
 
-- Angular 21
-- Bootstrap 5
-- RxJs
-- Angular Signals
+## Kubernetes
 
-### Testing
+`k8s/monolith.yaml` deploys the application and its PostgreSQL database to the `tms-mono` namespace. This setup was used for the thesis measurements. The image is expected in a local registry:
 
-TODO
+```bash
+docker build -t localhost:5000/tms/monolith:latest backend/task-management-system
+docker push localhost:5000/tms/monolith:latest
+kubectl apply -f k8s/monolith.yaml
+```
 
----
+## Performance benchmark
+
+`performance/` contains a benchmark of selected PostgreSQL queries with and without indexes. Start the database with `performance/docker-compose.yml`, run the backend once with the `performance` profile to create the schema, then run `python performance/run_benchmark.py`. Results are written to `performance/results/`.
+
+## Use of AI tools
+
+Claude (Anthropic) was used when writing the scripts in the `performance/` folder.
 
 ## License
 
 Copyright © 2026 Božidar Mastilović
-
-
-
-
-
-
-
-
-
-
