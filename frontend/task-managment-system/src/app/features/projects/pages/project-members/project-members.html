@@ -14,7 +14,9 @@
     <select class="form-select" formControlName="role">
       <option [ngValue]="projectRoleEnum.DEVELOPER">Developer</option>
       <option [ngValue]="projectRoleEnum.QA">QA</option>
-      <option [ngValue]="projectRoleEnum.PROJECT_MANAGER">Project Manager</option>
+      @if (isCurrentUserOwner()) {
+        <option [ngValue]="projectRoleEnum.PROJECT_MANAGER">Project Manager</option>
+      }
     </select>
 
     <button class="btn btn-primary" [disabled]="addForm.invalid">Add Member</button>
@@ -63,7 +65,7 @@
                 [ngModel]="m.role"
                 (ngModelChange)="changeRole(m.userId, $event)"
                 [ngModelOptions]="{ standalone: true }"
-                [disabled]="!isCurrentUserProjectManager()"
+                [disabled]="!isCurrentUserOwner()"
               >
                 <option [ngValue]="projectRoleEnum.DEVELOPER">Developer</option>
                 <option [ngValue]="projectRoleEnum.QA">QA</option>

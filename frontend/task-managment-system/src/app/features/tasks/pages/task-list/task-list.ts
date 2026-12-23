@@ -17,7 +17,7 @@ import { TaskFilter } from '../../components/task-filter/task-filter';
 import { TaskFilters } from '../../data/models/task-filters.model';
 import { TaskService } from '../../data/task.service';
 import { ProjectMembersService } from '../../../projects/data/project-members.service';
-import { ProjectMember } from '../../../projects/data/models/project-member.model';
+import { ProjectMember, ProjectRole } from '../../../projects/data/models/project-member.model';
 
 @Component({
   selector: 'app-task-list',
@@ -69,7 +69,19 @@ export class TaskList {
 
   canDeleteTask(task: Task) {
     const currentUser = this.tokenStorageService.getUser();
-    return currentUser?.roles.includes('ADMIN') || currentUser?.sub === task.createdById;
+    if (!currentUser) {
+      return false;
+    }
+
+    const isProjectManager = this.members().some(
+      (m) => m.userId === currentUser.sub && m.role === ProjectRole.PROJECT_MANAGER,
+    );
+
+    return (
+      currentUser.roles.includes('ADMIN') ||
+      currentUser.sub === task.createdById ||
+      isProjectManager
+    );
   }
 
   private loadProjectMembers(projectId: string) {

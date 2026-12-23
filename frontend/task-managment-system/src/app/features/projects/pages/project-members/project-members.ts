@@ -50,6 +50,9 @@ export class ProjectMembers implements OnInit {
         m.role === ProjectRole.PROJECT_MANAGER,
     ),
   );
+  isCurrentUserOwner = computed(
+    () => this.project()?.ownerId === this.tokenStorageService.getUser()?.sub,
+  );
 
   constructor() {
     effect(() => {

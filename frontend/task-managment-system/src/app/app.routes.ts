@@ -8,6 +8,7 @@ import {
   commentsReducer,
 } from './features/tasks/comments/data/store/comments.reducer';
 import { CommentsEffects } from './features/tasks/comments/data/store/comments.effects';
+import { authGuard } from './shared/guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -21,6 +22,7 @@ export const routes: Routes = [
 
   {
     path: '',
+    canActivate: [authGuard],
     loadComponent: () => import('./layout/main-layout/main-layout').then((m) => m.MainLayout),
     children: [
       {
